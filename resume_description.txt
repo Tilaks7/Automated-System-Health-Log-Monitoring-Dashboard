@@ -1,6 +1,0 @@
-
-Automated System Health & Log Monitoring Dashboard
-- Built an automated monitoring solution using Python (psutil, Flask, SQLite) to collect system metrics (CPU, memory, disk, network) and parse application logs for error patterns.
-- Implemented scheduled metric collection and log scanning, stored findings in a SQLite database, and created a real-time dashboard (Flask + Chart.js) for visualization.
-- Added configurable alerting via Slack and email to notify on critical events.
-- Result: enabled proactive detection of system issues, reducing time-to-detection and streamlining incident triage.
