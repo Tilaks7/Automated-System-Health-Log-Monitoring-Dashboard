@@ -1,0 +1,69 @@
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>System Health & Log Monitor</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .card { border: 1px solid #ddd; padding: 12px; border-radius: 8px; margin-bottom: 12px; }
+    .flex { display:flex; gap:12px; }
+    .half { flex:1; }
+    table { width:100%; border-collapse: collapse;}
+    th, td { text-align:left; padding:8px; border-bottom:1px solid #eee;}
+  </style>
+</head>
+<body>
+  <h1>System Health & Log Monitor</h1>
+  <div class="card">
+    <h3>Metrics (last samples)</h3>
+    <canvas id="cpuChart" height="80"></canvas>
+  </div>
+
+  <div class="card">
+    <h3>Recent Alerts</h3>
+    <div id="alerts"></div>
+  </div>
+
+  <script>
+    async function loadMetrics(){
+      const res = await fetch('/api/metrics');
+      const data = await res.json();
+      const labels = data.map(d=>new Date(d.timestamp).toLocaleTimeString());
+      const cpu = data.map(d=>d.cpu);
+      const mem = data.map(d=>d.mem);
+      const ctx = document.getElementById('cpuChart').getContext('2d');
+      new Chart(ctx, {
+        type:'line',
+        data:{
+          labels: labels,
+          datasets:[
+            { label:'CPU %', data: cpu, fill:false },
+            { label:'Mem %', data: mem, fill:false }
+          ]
+        },
+        options:{ responsive:true }
+      });
+    }
+
+    async function loadAlerts(){
+      const res = await fetch('/api/alerts');
+      const data = await res.json();
+      const el = document.getElementById('alerts');
+      if(!data.length) el.innerHTML = "<p>No recent alerts</p>";
+      else {
+        let html = "<table><tr><th>Time</th><th>Level</th><th>Message</th></tr>";
+        for(const a of data){
+          html += `<tr><td>${new Date(a.timestamp).toLocaleString()}</td><td>${a.level}</td><td>${a.message}</td></tr>`;
+        }
+        html += "</table>";
+        el.innerHTML = html;
+      }
+    }
+
+    loadMetrics();
+    loadAlerts();
+  </script>
+</body>
+</html>

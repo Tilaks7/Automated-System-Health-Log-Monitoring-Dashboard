@@ -1,0 +1,5 @@
+2025-11-17 10:00:00 INFO Starting service
+2025-11-17 10:01:12 ERROR Failed to connect to database
+2025-11-17 10:02:23 WARNING Low disk space on /dev/sda1
+2025-11-17 10:03:45 INFO Routine check complete
+2025-11-17 10:04:50 CRITICAL Kernel panic occurred

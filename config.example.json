@@ -1,0 +1,30 @@
+{
+    "db_path": "monitor.db",
+    "collection_interval_seconds": 60,
+    "alerting": {
+        "email": {
+            "enabled": false,
+            "smtp_server": "smtp.example.com",
+            "smtp_port": 587,
+            "username": "you@example.com",
+            "password": "yourpassword",
+            "from_addr": "monitor@example.com",
+            "to_addrs": [
+                "admin@example.com"
+            ]
+        },
+        "slack": {
+            "enabled": false,
+            "webhook_url": "https://hooks.slack.com/services/XXX/YYY/ZZZ"
+        }
+    },
+    "log_monitor": {
+        "error_keywords": [
+            "ERROR",
+            "CRITICAL",
+            "Exception",
+            "Traceback"
+        ],
+        "time_window_minutes": 10
+    }
+}

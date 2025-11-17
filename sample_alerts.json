@@ -1,0 +1,12 @@
+[
+  {
+    "timestamp": "2025-11-17T08:01:12",
+    "level": "ERROR",
+    "message": "Failed to connect to database"
+  },
+  {
+    "timestamp": "2025-11-17T08:04:50",
+    "level": "CRITICAL",
+    "message": "Kernel panic occurred"
+  }
+]
